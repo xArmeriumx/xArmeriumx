@@ -1,7 +1,7 @@
 <a href="https://napatdev.com">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.webp">
-    <img src="assets/banner-light.webp" width="100%" alt="Napatdev: I develop web applications and test them for real-world use">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <img src="assets/banner-light.svg" width="100%" alt="Napatdev: I develop web applications and test them for real-world use">
   </picture>
 </a>
 
