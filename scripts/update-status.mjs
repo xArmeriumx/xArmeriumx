@@ -1,8 +1,10 @@
-// Redraws the two status cards in the profile README from live data.
+// Redraws the status cards in the profile README: what I am working on (from
+// currently.txt), public contribution counts, and the newest note.
 // Runs daily in .github/workflows/status.yml. No dependencies.
 import { readFile, writeFile } from "node:fs/promises";
 
 const SITE = "https://napatdev.com";
+const USER = "xArmeriumx";
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,'Noto Sans Thai',sans-serif";
 const THEMES = {
   light: { bg: "#fbfcfe", line: "#dfe5ee", text: "#131922", sub: "#566173", accent: "#3f6fe0" },
@@ -12,25 +14,43 @@ const THEMES = {
 const escapeXml = (value) =>
   value.replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char]);
 const shorten = (value, max) => (value.length > max ? `${value.slice(0, max - 1).trimEnd()}…` : value);
-const get = (url) => fetch(url, { signal: AbortSignal.timeout(15_000) });
 
 async function getText(url) {
-  const response = await get(url);
+  const response = await fetch(url, { signal: AbortSignal.timeout(15_000) });
   if (!response.ok) throw new Error(`${url} returned ${response.status}`);
   return response.text();
 }
 
-// Three attempts, so one slow response does not mark the site as down.
-async function isOnline() {
-  for (let attempt = 1; attempt <= 3; attempt += 1) {
-    try {
-      if ((await get(SITE)).ok) return true;
-    } catch {
-      // Network error or timeout: try again.
-    }
-    await new Promise((resolve) => setTimeout(resolve, 5_000));
+// Daily counts from the signed-out contributions page, so the card can only
+// show numbers that are already public. No token, repository name or commit
+// text is involved.
+async function getActivity() {
+  const html = await getText(`https://github.com/users/${USER}/contributions`);
+  const counts = new Map(
+    [...html.matchAll(/<tool-tip[^>]*for="([^"]+)"[^>]*>\s*([\d,]+|No) contribution/g)].map((match) => [
+      match[1],
+      match[2] === "No" ? 0 : Number(match[2].replaceAll(",", "")),
+    ]),
+  );
+  const today = new Date().toISOString().slice(0, 10);
+  const days = [...html.matchAll(/data-date="([\d-]+)" id="([^"]+)"/g)]
+    .map((match) => ({ date: match[1], count: counts.get(match[2]) }))
+    .filter((day) => day.date <= today)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .slice(-30)
+    .map((day) => day.count);
+  if (days.length < 30 || days.includes(undefined)) throw new Error("Contribution page format changed");
+  return days;
+}
+
+function wrap(text, max) {
+  const lines = [""];
+  for (const word of text.split(/\s+/)) {
+    const next = `${lines.at(-1)} ${word}`.trim();
+    if (next.length <= max || !lines.at(-1)) lines[lines.length - 1] = next;
+    else lines.push(word);
   }
-  return false;
+  return lines;
 }
 
 // Newest English note by publish date. Topic hubs have no publish date.
@@ -51,14 +71,12 @@ async function getLatestNote() {
   return notes[0];
 }
 
-async function drawCard(name, { icon, title, sub }) {
+async function drawCard(name, { height, label, body }) {
   for (const [theme, colors] of Object.entries(THEMES)) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="76" viewBox="0 0 400 76" role="img" aria-label="${escapeXml(`${title}. ${sub}`)}">
-  <rect x=".5" y=".5" width="399" height="75" rx="14" fill="${colors.bg}" stroke="${colors.line}"/>
-  ${icon(colors)}
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="${height}" viewBox="0 0 400 ${height}" role="img" aria-label="${escapeXml(label)}">
+  <rect x=".5" y=".5" width="399" height="${height - 1}" rx="14" fill="${colors.bg}" stroke="${colors.line}"/>
   <g font-family="${FONT}">
-    <text x="46" y="34" font-size="15" font-weight="600" fill="${colors.text}">${escapeXml(title)}</text>
-    <text x="46" y="55" font-size="12.5" fill="${colors.sub}">${escapeXml(sub)}</text>
+    ${body(colors)}
   </g>
 </svg>
 `;
@@ -66,24 +84,52 @@ async function drawCard(name, { icon, title, sub }) {
   }
 }
 
-const online = await isOnline();
-// The month is the only date shown, so the image changes at least monthly
-// without a commit every day.
-const month = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "Asia/Bangkok" }).format(new Date());
-await drawCard("site", {
-  icon: () => `<circle cx="26" cy="29" r="6" fill="${online ? "#22c55e" : "#f59e0b"}"/>`,
-  title: online ? "napatdev.com is online" : "napatdev.com is not responding",
-  sub: `Checked daily · ${month}`,
+const currently = (await readFile("currently.txt", "utf8")).trim();
+const lines = wrap(currently, 42);
+if (lines.length > 2) throw new Error("currently.txt is too long: keep it to two lines of about 42 characters");
+await drawCard("currently", {
+  height: 104,
+  label: `Currently: ${currently}`,
+  body: ({ text, sub }) =>
+    `<circle cx="25" cy="25" r="4.5" fill="#22c55e"/>
+    <text x="38" y="29.5" font-size="12.5" fill="${sub}">Currently</text>
+    ${lines.map((line, index) => `<text x="20" y="${57 + index * 22}" font-size="15.5" font-weight="600" fill="${text}">${escapeXml(line)}</text>`).join("\n    ")}`,
 });
 
-// If the note lookup fails, the previous card and link stay in place.
+// If a lookup fails, the previous card stays in place.
+try {
+  const days = await getActivity();
+  const week = days.slice(-7).reduce((total, count) => total + count, 0);
+  const active = days.filter(Boolean).length;
+  const max = Math.max(...days, 1);
+  const summary = `${week.toLocaleString("en")} contributions`;
+  await drawCard("activity", {
+    height: 104,
+    label: `${summary} in the last 7 days. Active ${active} of the last 30 days.`,
+    body: ({ text, sub, line, accent }) =>
+      `<text x="20" y="29.5" font-size="12.5" fill="${sub}">Last 7 days</text>
+    <text x="20" y="57" font-size="15.5" font-weight="600" fill="${text}">${summary}</text>
+    <text x="20" y="79" font-size="12.5" fill="${sub}">Active ${active} of 30 days</text>
+    ${days
+      .map((count, index) => {
+        const bar = count ? Math.max(5, Math.round((count / max) * 64)) : 3;
+        return `<rect x="${200 + index * 6}" y="${84 - bar}" width="4" height="${bar}" rx="1.5" fill="${count ? accent : line}"/>`;
+      })
+      .join("")}`,
+  });
+} catch (error) {
+  console.warn(`Kept the previous activity card: ${error.message}`);
+}
+
 try {
   const note = await getLatestNote();
   await drawCard("note", {
-    icon: ({ accent }) =>
-      `<path d="M20 20h9l4 4v14H20z M23.500 28h6 M23.500 32.500h6" fill="none" stroke="${accent}" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round"/>`,
-    title: shorten(note.title, 44),
-    sub: "Latest note on napatdev.com",
+    height: 76,
+    label: `Latest note: ${note.title}`,
+    body: ({ text, sub, accent }) =>
+      `<path d="M20 20h9l4 4v14H20z M23.5 28h6 M23.5 32.5h6" fill="none" stroke="${accent}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="46" y="34" font-size="15" font-weight="600" fill="${text}">${escapeXml(shorten(note.title, 44))}</text>
+    <text x="46" y="55" font-size="12.5" fill="${sub}">Latest note on napatdev.com</text>`,
   });
   const link = `<a href="${note.url}"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/status/note-dark.svg"><img src="assets/status/note-light.svg" width="400" alt="Latest note: ${escapeXml(note.title)}"></picture></a>`;
   const readme = await readFile("README.md", "utf8");

@@ -11,7 +11,17 @@ Napatdev is the portfolio of Napat Pamornsut, a Web Developer & Software Tester 
 
 Napatdev คือเว็บไซต์ของ ณภัทร ภมรสูตร นักพัฒนาเว็บและนักทดสอบซอฟต์แวร์ในกรุงเทพฯ
 
-**[napatdev.com](https://napatdev.com)** · [Projects](https://napatdev.com/projects) · [Notes](https://napatdev.com/notes) · [Contact](https://napatdev.com/contact)
+<p>
+  <a href="https://napatdev.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/website-dark.svg"><img src="assets/buttons/website-light.svg" height="40" alt="napatdev.com"></picture></a>
+  <a href="https://napatdev.com/projects"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/projects-dark.svg"><img src="assets/buttons/projects-light.svg" height="40" alt="Projects"></picture></a>
+  <a href="https://napatdev.com/notes"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/notes-dark.svg"><img src="assets/buttons/notes-light.svg" height="40" alt="Notes"></picture></a>
+  <a href="https://napatdev.com/contact"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/contact-dark.svg"><img src="assets/buttons/contact-light.svg" height="40" alt="Contact"></picture></a>
+</p>
+
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/status/currently-dark.svg"><img src="assets/status/currently-light.svg" width="400" alt="What I am working on now"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/status/activity-dark.svg"><img src="assets/status/activity-light.svg" width="400" alt="My GitHub contributions over the last 30 days"></picture>
+</p>
 
 <table>
   <tr>
@@ -40,6 +50,5 @@ Napatdev คือเว็บไซต์ของ ณภัทร ภมรส
 </p>
 
 <p>
-  <a href="https://napatdev.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/status/site-dark.svg"><img src="assets/status/site-light.svg" width="400" alt="Status of napatdev.com"></picture></a>
   <!-- latest-note:start --><a href="https://napatdev.com/notes/nextjs-server-actions-security"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/status/note-dark.svg"><img src="assets/status/note-light.svg" width="400" alt="Latest note: Next.js Server Actions Security Guide"></picture></a><!-- latest-note:end -->
 </p>
