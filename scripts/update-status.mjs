@@ -11,6 +11,19 @@ const THEMES = {
   dark: { bg: "#161b22", line: "#2a3340", text: "#f0f4fa", sub: "#9aa7b8", accent: "#6d9bff" },
 };
 
+// Bars grow in once, then today's bar and the Currently dot pulse slowly.
+// Everything is drawn in its final state, so it also reads as a still image.
+const MOTION = `<style>
+    @media (prefers-reduced-motion: no-preference) {
+      .bar { transform-box: fill-box; transform-origin: bottom; animation: grow .7s cubic-bezier(.22,1,.36,1) backwards; }
+      .today { animation: pulse 2.4s ease-in-out 1.6s infinite; }
+      .ping { transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }
+    }
+    @keyframes grow { from { transform: scaleY(0); } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @keyframes ping { from { transform: scale(1); opacity: .6; } 75%, to { transform: scale(2.6); opacity: 0; } }
+  </style>`;
+
 const escapeXml = (value) =>
   value.replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char]);
 const shorten = (value, max) => (value.length > max ? `${value.slice(0, max - 1).trimEnd()}…` : value);
@@ -74,6 +87,7 @@ async function getLatestNote() {
 async function drawCard(name, { height, label, body }) {
   for (const [theme, colors] of Object.entries(THEMES)) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="${height}" viewBox="0 0 400 ${height}" role="img" aria-label="${escapeXml(label)}">
+  ${MOTION}
   <rect x=".5" y=".5" width="399" height="${height - 1}" rx="14" fill="${colors.bg}" stroke="${colors.line}"/>
   <g font-family="${FONT}">
     ${body(colors)}
@@ -91,7 +105,8 @@ await drawCard("currently", {
   height: 104,
   label: `Currently: ${currently}`,
   body: ({ text, sub }) =>
-    `<circle cx="25" cy="25" r="4.5" fill="#22c55e"/>
+    `<circle class="ping" cx="25" cy="25" r="4.5" fill="#22c55e" opacity="0"/>
+    <circle cx="25" cy="25" r="4.5" fill="#22c55e"/>
     <text x="38" y="29.5" font-size="12.5" fill="${sub}">Currently</text>
     ${lines.map((line, index) => `<text x="20" y="${57 + index * 22}" font-size="15.5" font-weight="600" fill="${text}">${escapeXml(line)}</text>`).join("\n    ")}`,
 });
@@ -113,7 +128,8 @@ try {
     ${days
       .map((count, index) => {
         const bar = count ? Math.max(5, Math.round((count / max) * 64)) : 3;
-        return `<rect x="${200 + index * 6}" y="${84 - bar}" width="4" height="${bar}" rx="1.5" fill="${count ? accent : line}"/>`;
+        const rect = `<rect class="bar" style="animation-delay:${index * 30}ms" x="${200 + index * 6}" y="${84 - bar}" width="4" height="${bar}" rx="1.5" fill="${count ? accent : line}"/>`;
+        return index === days.length - 1 ? `<g class="today">${rect}</g>` : rect;
       })
       .join("")}`,
   });
