@@ -28,4 +28,18 @@ Napatdev คือเว็บไซต์ของ ณภัทร ภมรส
   </tr>
 </table>
 
-TypeScript · Next.js · NestJS · PostgreSQL · Playwright
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/typescript-dark.svg"><img src="assets/stack/typescript-light.svg" width="96" alt="TypeScript"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/nextjs-dark.svg"><img src="assets/stack/nextjs-light.svg" width="96" alt="Next.js"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/react-dark.svg"><img src="assets/stack/react-light.svg" width="96" alt="React"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/nestjs-dark.svg"><img src="assets/stack/nestjs-light.svg" width="96" alt="NestJS"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/postgresql-dark.svg"><img src="assets/stack/postgresql-light.svg" width="96" alt="PostgreSQL"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/prisma-dark.svg"><img src="assets/stack/prisma-light.svg" width="96" alt="Prisma"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/playwright-dark.svg"><img src="assets/stack/playwright-light.svg" width="96" alt="Playwright"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/docker-dark.svg"><img src="assets/stack/docker-light.svg" width="96" alt="Docker"></picture>
+</p>
+
+<p>
+  <a href="https://napatdev.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/status/site-dark.svg"><img src="assets/status/site-light.svg" width="400" alt="Status of napatdev.com"></picture></a>
+  <!-- latest-note:start --><a href="https://napatdev.com/notes/nextjs-server-actions-security"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/status/note-dark.svg"><img src="assets/status/note-light.svg" width="400" alt="Latest note: Next.js Server Actions Security Guide"></picture></a><!-- latest-note:end -->
+</p>
