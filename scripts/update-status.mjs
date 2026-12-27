@@ -11,15 +11,18 @@ const THEMES = {
   dark: { bg: "#161b22", line: "#2a3340", text: "#f0f4fa", sub: "#9aa7b8", accent: "#6d9bff" },
 };
 
-// Bars grow in once, then today's bar and the Currently dot pulse slowly.
+// Bars grow in once, then today's bar and the Currently dot pulse slowly, and
+// the accent colour drifts across the Currently text.
 // Everything is drawn in its final state, so it also reads as a still image.
 const MOTION = `<style>
     @media (prefers-reduced-motion: no-preference) {
       .bar { transform-box: fill-box; transform-origin: bottom; animation: grow .7s cubic-bezier(.22,1,.36,1) backwards; }
       .today { animation: pulse 2.4s ease-in-out 1.6s infinite; }
+      .tint { animation: tint 6s ease-in-out infinite; }
       .ping { transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }
     }
     @keyframes grow { from { transform: scaleY(0); } }
+    @keyframes tint { 50% { stop-color: var(--accent); } }
     @keyframes pulse { 50% { opacity: .35; } }
     @keyframes ping { from { transform: scale(1); opacity: .6; } 75%, to { transform: scale(2.6); opacity: 0; } }
   </style>`;
@@ -104,11 +107,14 @@ if (lines.length > 2) throw new Error("currently.txt is too long: keep it to two
 await drawCard("currently", {
   height: 104,
   label: `Currently: ${currently}`,
-  body: ({ text, sub }) =>
-    `<circle class="ping" cx="25" cy="25" r="4.5" fill="#22c55e" opacity="0"/>
+  body: ({ text, sub, accent }) =>
+    `<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="320" y2="0" style="--accent:${accent}">
+      ${[0, 0.5, 1].map((offset) => `<stop class="tint" offset="${offset}" stop-color="${text}" style="animation-delay:${offset * 2}s"/>`).join("")}
+    </linearGradient>
+    <circle class="ping" cx="25" cy="25" r="4.5" fill="#22c55e" opacity="0"/>
     <circle cx="25" cy="25" r="4.5" fill="#22c55e"/>
     <text x="38" y="29.5" font-size="12.5" fill="${sub}">Currently</text>
-    ${lines.map((line, index) => `<text x="20" y="${57 + index * 22}" font-size="15.5" font-weight="600" fill="${text}">${escapeXml(line)}</text>`).join("\n    ")}`,
+    ${lines.map((line, index) => `<text x="20" y="${57 + index * 22}" font-size="15.5" font-weight="600" fill="url(#fade)">${escapeXml(line)}</text>`).join("\n    ")}`,
 });
 
 // If a lookup fails, the previous card stays in place.
