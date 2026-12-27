@@ -3,6 +3,9 @@ name: Update status cards
 on:
   schedule:
     - cron: "17 1 * * *" # 08:17 in Bangkok
+  push:
+    branches: [main]
+    paths: [currently.txt]
   workflow_dispatch:
 
 permissions:
