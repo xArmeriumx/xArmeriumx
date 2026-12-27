@@ -1,117 +1,74 @@
-<div align="center">
+<a href="https://napatdev.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.webp">
+    <img src="assets/banner-light.webp" width="100%" alt="Napatdev: I develop web applications and test them for real-world use">
+  </picture>
+</a>
 
-# Napat Pamornsut
+# Napat Pamornsut<br>ณภัทร ภมรสูตร
 
-### Web Developer / Software Tester
+**Web Developer & Software Tester in Bangkok, Thailand.** Napatdev is my portfolio and the name I publish under.
 
-**Building reliable web applications with a focus on quality and testing.**  
-Turning requirements into practical, testable solutions.
+I build ERP, website and back-office systems, from gathering requirements to handover. I also write the tests that check them.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-napatdev.com-111111?style=for-the-badge&logo=googlechrome&logoColor=white)](https://napatdev.com)
-[![Projects](https://img.shields.io/badge/View-Projects-111111?style=for-the-badge&logo=github&logoColor=white)](https://napatdev.com/projects)
-[![About](https://img.shields.io/badge/About-Me-111111?style=for-the-badge&logo=readme&logoColor=white)](https://napatdev.com/about)
-[![Notes](https://img.shields.io/badge/Developer-Notes-111111?style=for-the-badge&logo=markdown&logoColor=white)](https://napatdev.com/notes)
+นักพัฒนาเว็บและนักทดสอบซอฟต์แวร์ในกรุงเทพฯ พัฒนาระบบ ERP เว็บไซต์ และระบบหลังบ้าน ตั้งแต่เก็บความต้องการจนถึงส่งมอบ พร้อมเขียนชุดทดสอบควบคู่กัน
 
-`Bangkok, Thailand`
+**[napatdev.com](https://napatdev.com)** · [เว็บไซต์ภาษาไทย](https://napatdev.com/th) · [About](https://napatdev.com/about) · [Contact](https://napatdev.com/contact)
 
-</div>
+## Selected work
 
----
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://napatdev.com/projects/shop-inventory-management"><img src="assets/shop-inventory-management.webp" width="100%" alt="Shop Inventory point-of-sale screen on desktop and mobile"></a>
+      <br><strong><a href="https://napatdev.com/projects/shop-inventory-management">Shop Inventory & Sales</a></strong>
+      <br>Multi-tenant inventory and POS that connects stock movements, financial records and user roles.
+      <br><sub>Next.js · TypeScript · Prisma · PostgreSQL</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://napatdev.com/projects/jodbill-expense-tracker"><img src="assets/jodbill-expense-tracker.webp" width="100%" alt="JodBill mobile screens: a scanned receipt, the dashboard and monthly budgets"></a>
+      <br><strong><a href="https://napatdev.com/projects/jodbill-expense-tracker">JodBill</a></strong>
+      <br>Personal finance PWA that reads receipts with AI and tracks income, expenses and budgets.
+      <br><sub>PWA · AI receipt scanning</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://napatdev.com/projects/clean-water-monitoring"><img src="assets/clean-water-monitoring.webp" width="100%" alt="Clean Water Monitoring mobile screens: station map, admin dashboard and sensor readings"></a>
+      <br><strong><a href="https://napatdev.com/projects/clean-water-monitoring">Clean Water Monitoring</a></strong>
+      <br>Final-year project that sends water-quality sensor readings to a real-time dashboard.
+      <br><sub>React · Express · Firebase · MQTT</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://napatdev.com/projects/automate-test-pipeline"><img src="assets/automate-test-pipeline.webp" width="100%" alt="Playwright test results table for Clean Water Monitoring"></a>
+      <br><strong><a href="https://napatdev.com/projects/automate-test-pipeline">Automated Testing Suite</a></strong>
+      <br>API, admin UI and end-to-end tests for Clean Water Monitoring, with results exported to CSV.
+      <br><sub>Playwright · Node.js</sub>
+    </td>
+  </tr>
+</table>
 
-## About Me
+[See all projects](https://napatdev.com/projects)
 
-I have experience as a **Web Developer and Software Tester**, with a strong focus on quality, validation, and practical usage. I approach development with a testing mindset to ensure reliable and maintainable systems.
+## Mac apps
 
-```ts
-const profile = {
-  name: "Napat Pamornsut",
-  role: "Web Developer",
-  location: "Bangkok, Thailand",
-  strengths: [
-    "reliable web apps",
-    "quality-focused testing",
-    "practical solutions"
-  ],
-  approach: "build, test, improve"
-};
-```
+- **[MacExplorer](https://github.com/xArmeriumx/macexplorer-app)**: a file manager for macOS that works like Windows Explorer.
+- **[HarnessDeck](https://github.com/xArmeriumx/harnessdeck-releases)**: use Claude Code or Codex CLI with the models you have connected to OpenCode. Preview release.
 
-## Technical Expertise
+## Technical notes
 
-### Technologies for building and testing reliable software
+- [Next.js Server Actions + Prisma transactions](https://napatdev.com/notes/prisma-transaction-nextjs)
+- [Page Object Model in Playwright](https://napatdev.com/notes/playwright-page-object-model)
+- [Fixing PDF page breaks in Odoo QWeb](https://napatdev.com/notes/odoo-qweb-page-break)
+- [Playwright คืออะไร? เริ่มเขียน E2E Test ด้วย TypeScript](https://napatdev.com/th/notes/playwright-thai-guide)
 
-Full-stack development, databases, automated testing, and delivery tooling used across real projects.
+[Read all notes](https://napatdev.com/notes)
 
-<div align="center">
+## Tools I work with
 
-**Frontend**
-
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-
-**Backend**
-
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
-![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white)
-
-**Testing & Tools**
-
-![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
-![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white)
-
-</div>
-
-## Selected Work
-
-### Shop Inventory & Sales Management System
-
-**Fullstack Developer · 199 tests · Next.js 14 · Multi-tenant**
-
-An Enterprise Resource Planning (ERP) and POS system designed for multi-tenant environments. Developed with Next.js 14 and TypeScript. Features include Role-Based Access Control (RBAC), real-time stock management, and automated financial records.
-
-The system uses a **Hybrid Domain-Driven Design (DDD)** architecture and includes **199 unit tests** to ensure system stability.
-
-`Next.js 14` · `TypeScript` · `Prisma ORM` · `PostgreSQL` · `Vitest`
-
-- Service Layer refactoring into modular subdomains
-- Pure functions for calculation engines to facilitate testing
-
-**[View Projects →](https://napatdev.com/projects)**
-
-## More Projects
-
-My work covers **web development, system design, IoT, and software testing**.
-
-- **JodBill — Smart Expense Tracker** — Personal finance PWA with AI-powered receipt scanning and financial analysis.
-- **Clean Water Monitoring** — Real-time water quality monitoring with React, Node.js, Firebase, MQTT, and IoT sensors.
-- **Automated Testing for Clean Water Monitoring** — API, Admin UI, and E2E testing with Playwright and GitHub Actions.
-- **UAT / Test Case & Bug Report Template** — Test case design and bug reporting used to improve communication between development, testing, and business teams.
-
-**[See all projects and case studies →](https://napatdev.com/projects)**
-
----
-
-<div align="center">
-
-### Build · Test · Improve
-
-**[napatdev.com](https://napatdev.com)**
-
-[About Me](https://napatdev.com/about) · [Projects](https://napatdev.com/projects) · [Developer Notes](https://napatdev.com/notes)
-
-</div>
+| Area | Tools |
+|---|---|
+| **Frontend** | TypeScript, React, Next.js, Tailwind CSS |
+| **Backend** | Node.js, NestJS, FastAPI, PostgreSQL, Prisma |
+| **Testing** | Playwright, Vitest, API testing, UAT |
+| **Delivery** | GitHub Actions, Docker, Nginx |
